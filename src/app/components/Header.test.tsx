@@ -1,3 +1,10 @@
+// This must be the very first import: it seeds the environment before the
+// uiStore module (imported transitively below) evaluates, so the store
+// initializes its language to English. The app now defaults to Chinese
+// (rebrand), and zustand v5 + React 19 SSR render from the store's creation-time
+// snapshot (getInitialState), which setState cannot change.
+import './headerTestEnv';
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
