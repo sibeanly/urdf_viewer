@@ -816,7 +816,7 @@ export const en: TranslationKeys = {
   importPackageAssetBundleHint:
     'This robot references package assets ({packages}). Import the full folder or archive so meshes and textures are available instead of placeholders.',
   importPrimitiveGeometryHint:
-    'This URDF does not reference the sibling mesh files ({assets}). URDF Studio is showing the primitive geometry authored in the source file.',
+    'This URDF does not reference the sibling mesh files ({assets}). DiUrdfViewer is showing the primitive geometry authored in the source file.',
   importUspSuccess: 'USP imported successfully',
   addedFilesToAssetLibrary: 'Added {count} file(s) to asset library',
   libraryImportSuccessful: 'Library imported successfully!',
