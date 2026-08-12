@@ -348,20 +348,16 @@ const normalizeDetailLinkTab = (value: unknown): DetailLinkTab =>
         : 'visual'
       : 'visual';
 
-// Detect system language
+// Detect system language (defaults to Chinese for the DiUrdfViewer rebrand;
+// the persisted choice always wins, so English users can switch back).
 const getSystemLang = (): Language => {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('language');
     if (saved === 'en' || saved === 'zh') {
       return saved;
     }
-    const systemLang =
-      navigator.language || (navigator as unknown as { userLanguage?: string }).userLanguage;
-    if (systemLang && systemLang.toLowerCase().startsWith('zh')) {
-      return 'zh';
-    }
   }
-  return 'en';
+  return 'zh';
 };
 
 // Detect OS

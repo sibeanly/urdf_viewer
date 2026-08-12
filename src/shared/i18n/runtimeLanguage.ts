@@ -19,7 +19,7 @@ export function normalizeLanguage(value: unknown): Language | null {
   return SUPPORTED_LANGUAGES.includes(normalized as Language) ? (normalized as Language) : null;
 }
 
-export function resolveRuntimeLanguage(defaultLanguage: Language = 'en'): Language {
+export function resolveRuntimeLanguage(defaultLanguage: Language = 'zh'): Language {
   if (typeof document !== 'undefined') {
     const documentLanguage = normalizeLanguage(
       document.documentElement.dataset.lang || document.documentElement.lang,
@@ -33,13 +33,6 @@ export function resolveRuntimeLanguage(defaultLanguage: Language = 'en'): Langua
     const storedLanguage = normalizeLanguage(window.localStorage?.getItem('language'));
     if (storedLanguage) {
       return storedLanguage;
-    }
-  }
-
-  if (typeof navigator !== 'undefined') {
-    const browserLanguage = normalizeLanguage(navigator.language);
-    if (browserLanguage) {
-      return browserLanguage;
     }
   }
 
