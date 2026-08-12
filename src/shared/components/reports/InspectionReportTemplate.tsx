@@ -4,6 +4,7 @@
  */
 
 import type { InspectionReport, RobotInspectionContext } from '@/types';
+import { BRAND } from '@/shared/branding';
 import { translations } from '@/shared/i18n';
 import { buildInspectionEvidenceSummary } from '@/shared/utils/inspectionEvidenceSummary';
 
@@ -60,7 +61,7 @@ export function InspectionReportTemplate({
       {/* Header */}
       <div style={styles.header}>
         <div style={styles.headerBrand}>
-          <img src="/logos/logo.png" alt="URDF Studio" style={styles.logo} />
+          <img src={BRAND.logo.icon} alt={BRAND.name} style={styles.logo} />
           <h1 style={styles.title}>{t.inspectionReportTitle}</h1>
         </div>
         <div style={styles.headerInfo}>
