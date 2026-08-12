@@ -85,6 +85,17 @@ function escAttr(value) {
   return escHtml(value).replace(/"/g, '&quot;');
 }
 
+/**
+ * Normalize the root <html> lang attribute on a built page. The source template
+ * ships as zh-CN (default UI language), so the en variant must be normalized
+ * explicitly before the zh derivation below has a stable target to replace.
+ */
+export function setRootLang(html, lang) {
+  return html.replace(/<html[^>]*lang="[^"]*"[^>]*>/, (openTag) =>
+    openTag.replace(/lang="[^"]*"/, `lang="${lang}"`),
+  );
+}
+
 export function renderHead(lang) {
   const c = seoContent[lang];
   const earlyTitleSync = [
@@ -237,14 +248,14 @@ function main() {
   }
 
   let enHtml = readFileSync(indexPath, 'utf8');
+  // Source template ships zh-CN (default UI language); normalize the en variant
+  // so the zh derivation below has a stable, meaningful target.
+  enHtml = setRootLang(enHtml, 'en');
   enHtml = replaceRegion(enHtml, 'SEO:HEAD', renderHead('en'));
   enHtml = replaceRegion(enHtml, 'SEO:CONTENT', renderContent('en'));
   writeFileSync(indexPath, enHtml);
 
-  let zhHtml = enHtml.replace(
-    '<html lang="en" translate="no">',
-    '<html lang="zh-CN" translate="no">',
-  );
+  let zhHtml = setRootLang(enHtml, 'zh-CN');
   if (!zhHtml.includes('lang="zh-CN"')) {
     throw new Error(
       '[seo_prerender] failed to set zh-CN lang attribute — did the <html> tag change?',
