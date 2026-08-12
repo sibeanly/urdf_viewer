@@ -220,7 +220,7 @@ export const zhWorkflow: TranslationWorkflowKeys = {
   inspectionReportTitle: 'URDF 机器人检查报告',
   inspectionDate: '检查日期',
   inspectionSummary: '检查总结',
-  reportGeneratedByUrdfStudio: '本报告由 URDF Studio 自动生成',
+  reportGeneratedByUrdfStudio: '本报告由 DiUrdfViewer 自动生成',
   inspectionReportFileSuffix: '检查报告',
   projectImportMissingProjectJson: '无效的工程文件：缺少 project.json',
   stlMeshQuality: 'STL 网格质量',

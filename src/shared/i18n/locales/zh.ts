@@ -3,13 +3,14 @@
  */
 
 import type { TranslationKeys } from '../types';
+import { BRAND } from '../../branding';
 import { zhWorkflow } from './zhWorkflow';
 
 export const zh: TranslationKeys = {
   ...zhWorkflow,
 
   // Header
-  appName: 'URDF Studio',
+  appName: BRAND.name,
   editor: '编辑器',
   aiAssistant: 'AI 审阅',
   aiMenu: 'AI',
@@ -718,7 +719,7 @@ export const zh: TranslationKeys = {
   sourceCodeLoadErrorTitle: '源代码编辑器加载失败',
   sourceCodeLoadErrorMessage:
     '编辑器未能完成初始化，当前工作区仍可继续使用。请关闭后重新打开；若仍失败，再重新加载页面。',
-  sourceCodeLoadErrorLogPrefix: '[URDF Studio] 源代码编辑器加载错误:',
+  sourceCodeLoadErrorLogPrefix: '[DiUrdfViewer] 源代码编辑器加载错误:',
   sourceCodeReadOnlyView: '只读视图',
   sourceCodeGenerated: '生成内容',
   sourceCodeMaximized: '最大化',
@@ -766,7 +767,7 @@ export const zh: TranslationKeys = {
   systemMonospace: '系统等宽字体',
   version: '版本',
   resources: '相关链接',
-  documentTitle: 'URDF Studio - 专业机器人设计与可视化工具',
+  documentTitle: `${BRAND.name} - 专业机器人设计与可视化工具`,
   loadingPanel: '正在加载面板…',
   loadingEditor: '正在加载代码编辑器…',
   loadingOptimizer: '正在加载碰撞优化器…',
@@ -802,13 +803,13 @@ export const zh: TranslationKeys = {
   botWorldImportDownloading: '正在下载文件',
   botWorldImportImporting: '正在导入文件…',
   botWorldImportWaiting: '等待编辑器响应…',
-  botWorldImportTitleBlink: '新资产导入 - URDF Studio',
-  pluginLaunchedTitleBlink: '插件已打开 - URDF Studio',
+  botWorldImportTitleBlink: `新资产导入 - ${BRAND.name}`,
+  pluginLaunchedTitleBlink: `插件已打开 - ${BRAND.name}`,
   appErrorBoundaryTitle: '应用遇到错误',
   appErrorBoundaryMessage: '页面渲染中断。请重新加载；若问题持续，可将下方错误信息反馈给开发团队。',
   appErrorBoundaryReload: '重新加载',
   appErrorBoundaryDismiss: '尝试恢复',
-  appErrorBoundaryLogPrefix: '[URDF Studio] 未捕获的渲染错误:',
+  appErrorBoundaryLogPrefix: '[DiUrdfViewer] 未捕获的渲染错误:',
   globalUncaughtError: '未捕获错误',
   globalUnhandledRejection: '未处理的 Promise 拒绝',
   inspectionEvidenceSourceFormat: '来源格式',
@@ -936,7 +937,7 @@ export const zh: TranslationKeys = {
   // About Modal
   aboutDescription:
     '专业的机器人 URDF 设计与可视化工作站，支持快速编辑，碰撞优化，参数配置，AI 审阅和实用工具。',
-  aboutCopyright: '© 2025-2026 enkeebot.',
+  aboutCopyright: '© 2025-2026 DiUrdfViewer.',
   aboutOpenSource: '基于 Apache License 2.0 协议开源。',
   aboutMotphysTagline: '超越物理，进化不止',
   aboutDRoboticsName: '地瓜机器人',

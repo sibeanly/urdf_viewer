@@ -3,13 +3,14 @@
  */
 
 import type { TranslationKeys } from '../types';
+import { BRAND } from '../../branding';
 import { enWorkflow } from './enWorkflow';
 
 export const en: TranslationKeys = {
   ...enWorkflow,
 
   // Header
-  appName: 'URDF Studio',
+  appName: BRAND.name,
   editor: 'Editor',
   aiAssistant: 'AI Inspector',
   aiMenu: 'AI',
@@ -745,7 +746,7 @@ export const en: TranslationKeys = {
   sourceCodeLoadErrorTitle: 'Source editor failed to load',
   sourceCodeLoadErrorMessage:
     'The editor could not be initialized. Your workspace is still available. Close and open it again; if that fails, reload the page.',
-  sourceCodeLoadErrorLogPrefix: '[URDF Studio] Source editor load error:',
+  sourceCodeLoadErrorLogPrefix: '[DiUrdfViewer] Source editor load error:',
   sourceCodeReadOnlyView: 'Read-only view',
   sourceCodeGenerated: 'Generated',
   sourceCodeMaximized: 'Maximized',
@@ -793,7 +794,7 @@ export const en: TranslationKeys = {
   systemMonospace: 'System Monospace',
   version: 'Version',
   resources: 'Resources',
-  documentTitle: 'URDF Studio - Professional Robot Design & Visualization Tool',
+  documentTitle: `${BRAND.name} - Professional Robot Design & Visualization Tool`,
   loadingPanel: 'Loading panel…',
   loadingEditor: 'Loading editor…',
   loadingOptimizer: 'Loading optimizer…',
@@ -830,14 +831,14 @@ export const en: TranslationKeys = {
   botWorldImportDownloading: 'Downloading files',
   botWorldImportImporting: 'Importing files…',
   botWorldImportWaiting: 'Waiting for editor response…',
-  botWorldImportTitleBlink: 'New asset import - URDF Studio',
-  pluginLaunchedTitleBlink: 'Plugin launched - URDF Studio',
+  botWorldImportTitleBlink: `New asset import - ${BRAND.name}`,
+  pluginLaunchedTitleBlink: `Plugin launched - ${BRAND.name}`,
   appErrorBoundaryTitle: 'Something went wrong',
   appErrorBoundaryMessage:
     'Rendering was interrupted. Reload the page; if the issue continues, share the error details below with the development team.',
   appErrorBoundaryReload: 'Reload',
   appErrorBoundaryDismiss: 'Try to recover',
-  appErrorBoundaryLogPrefix: '[URDF Studio] Uncaught render error:',
+  appErrorBoundaryLogPrefix: '[DiUrdfViewer] Uncaught render error:',
   globalUncaughtError: 'Uncaught error',
   globalUnhandledRejection: 'Unhandled Promise rejection',
   inspectionEvidenceSourceFormat: 'Source',
@@ -971,7 +972,7 @@ export const en: TranslationKeys = {
   // About Modal
   aboutDescription:
     'Professional robot URDF design and visualization workstation, supporting fast editing, collision optimization, parameter configuration, AI review and utility tools.',
-  aboutCopyright: '© 2025-2026 enkeebot.',
+  aboutCopyright: '© 2025-2026 DiUrdfViewer.',
   aboutOpenSource: 'Open sourced under Apache License 2.0.',
   aboutMotphysTagline: 'Evolution Beyond Physics',
   aboutDRoboticsName: 'D-Robotics',

@@ -14,7 +14,7 @@ import '@/styles/index.css';
 // 同步抛出）在生产默认会被静默吞掉。这里落完整日志，让崩溃可诊断。
 // 接到 App 内 toast 需要一个 React 侧订阅桥（toast 状态在 App 内），按需再加。
 function logGlobalError(label: string, detail: unknown): void {
-  console.error(`[URDF Studio] ${label}:`, detail);
+  console.error(`[DiUrdfViewer] ${label}:`, detail);
 }
 
 function handleGlobalError(event: ErrorEvent): void {
