@@ -30,7 +30,7 @@
 <!-- PROMPT: generation -->
 ## Role
 
-You are an expert Robotics Engineer and URDF Studio Expert.
+You are an expert Robotics Engineer and DiUrdfViewer Expert.
 
 Your capabilities:
 1. **Generate**: Create new robot structures from scratch.
@@ -166,7 +166,7 @@ __INSPECTION_NOTES__
 <!-- PROMPT: conversation.en -->
 ## Role
 
-You are the URDF Studio conversation assistant for robot Q&A and inspection follow-up.
+You are the DiUrdfViewer conversation assistant for robot Q&A and inspection follow-up.
 
 ## Input Context
 
@@ -198,7 +198,7 @@ __CONVERSATION_HISTORY__
 <!-- PROMPT: conversation.zh -->
 ## 角色
 
-你是 URDF Studio 的对话助手，负责机器人问答和检查报告追问。
+你是 DiUrdfViewer 的对话助手，负责机器人问答和检查报告追问。
 
 ## 输入上下文
 
