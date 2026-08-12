@@ -66,11 +66,13 @@ function renderHeader(withSurfaceModeSelector = false) {
 test('Header keeps the leading logo at a readable non-shrinking size', () => {
   const markup = renderHeader();
 
-  const logoTag = markup.match(/<img[^>]*src="\/logos\/logo\.png"[^>]*>/)?.[0];
+  const logoTag = markup.match(/<img[^>]*src="\/logos\/diurdfviewer-icon\.svg"[^>]*>/)?.[0];
   assert.ok(logoTag, 'header should render the leading brand logo');
+  assert.match(logoTag, /alt="DiUrdfViewer"/, 'logo alt should carry the product name');
   assert.match(logoTag, /h-7/, 'logo should keep a compact readable height');
   assert.match(logoTag, /w-7/, 'logo should keep a compact readable width');
   assert.match(logoTag, /shrink-0/, 'logo should not shrink when header content gets dense');
+  assert.match(markup, />DiUrdfViewer<\/span>/, 'header should render the brand wordmark');
 });
 
 test('Header does not reserve empty center dock width when no toolbar is mounted', () => {
@@ -115,7 +117,7 @@ test('Header uses a slimmer top bar height', () => {
 
 test('Header places the optional surface mode selector after the logo and before File', () => {
   const markup = renderHeader(true);
-  const logoIndex = markup.indexOf('src="/logos/logo.png"');
+  const logoIndex = markup.indexOf('src="/logos/diurdfviewer-icon.svg"');
   const selectorIndex = markup.indexOf('aria-label="Workspace mode"');
   const fileIndex = markup.indexOf('aria-label="File"');
 
