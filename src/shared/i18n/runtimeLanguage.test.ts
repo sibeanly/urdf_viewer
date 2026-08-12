@@ -55,3 +55,17 @@ test('resolveRuntimeLanguage uses persisted app language before navigator langua
     dom.window.close();
   }
 });
+
+test('resolveRuntimeLanguage defaults to Chinese for the DiUrdfViewer rebrand', () => {
+  const dom = installDom();
+
+  try {
+    document.documentElement.removeAttribute('data-lang');
+    document.documentElement.removeAttribute('lang');
+    window.localStorage.removeItem('language');
+    // jsdom navigator.language is 'en-US'; the app default must still be zh.
+    assert.equal(resolveRuntimeLanguage(), 'zh');
+  } finally {
+    dom.window.close();
+  }
+});
