@@ -144,7 +144,7 @@ test('exportInspectionReportPdf renders and cleans up the shared report containe
   __setPdfGenerationDepsLoaderForTests(async () => ({
     html2canvas: (async (element: HTMLElement) => {
       capturedText = element.textContent || '';
-      const logo = element.querySelector<HTMLImageElement>('img[alt="URDF Studio"]');
+      const logo = element.querySelector<HTMLImageElement>('img[alt="DiUrdfViewer"]');
       capturedLogoSrc = logo?.src ?? '';
       capturedLogoTransform = logo?.style.transform ?? '';
       capsuleCount = element.querySelectorAll('[style*="border-radius: 999px"]').length;
@@ -239,7 +239,7 @@ test('exportInspectionReportPdf renders and cleans up the shared report containe
     });
 
     assert.match(capturedText, /shared pdf export summary/);
-    assert.match(capturedLogoSrc, /\/logos\/logo\.png$/);
+    assert.match(capturedLogoSrc, /\/logos\/diurdfviewer-icon\.svg$/);
     assert.equal(capturedLogoTransform, 'translateY(4px)');
     assert.equal(capsuleCount, 0);
     assert.equal(issueMetaBorderRadius, '');
