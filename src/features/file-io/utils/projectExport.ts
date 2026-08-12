@@ -82,9 +82,9 @@ const DYNAMICS_EXPORT_TYPES = new Set<JointType>([
   JointType.PRISMATIC,
 ]);
 
-const USP_README_EN = `# URDF Studio Project (.usp) File Format 3.0
+const USP_README_EN = `# DiUrdfViewer Project (.usp) File Format 3.0
 
-The .usp file is a ZIP-compressed package that contains the full URDF Studio workspace state.
+The .usp file is a ZIP-compressed package that contains the full DiUrdfViewer workspace state.
 
 ## Directory Structure
 - manifest.json: Versioned project metadata and archive entry pointers.
@@ -98,9 +98,9 @@ The .usp file is a ZIP-compressed package that contains the full URDF Studio wor
 - output/: Auto-generated export artifacts.
 `;
 
-const USP_README_ZH = `# URDF Studio 工程文件 (.usp) 3.0 格式说明
+const USP_README_ZH = `# DiUrdfViewer 工程文件 (.usp) 3.0 格式说明
 
-.usp 文件是一个 ZIP 压缩包，包含 URDF Studio 的完整工程状态。
+.usp 文件是一个 ZIP 压缩包，包含 DiUrdfViewer 的完整工程状态。
 
 ## 目录结构
 - manifest.json: 版本化工程元数据与归档入口指针。
@@ -114,7 +114,7 @@ const USP_README_ZH = `# URDF Studio 工程文件 (.usp) 3.0 格式说明
 - output/: 自动生成的导出产物。
 `;
 
-const COMPONENT_README_EN = `# URDF Studio Component Format
+const COMPONENT_README_EN = `# DiUrdfViewer Component Format
 
 A component folder is a self-contained robot definition.
 
@@ -125,7 +125,7 @@ A component folder is a self-contained robot definition.
 Editable source is stored by component ownership in workspace/source-drafts/.
 `;
 
-const COMPONENT_README_ZH = `# URDF Studio 组件格式说明
+const COMPONENT_README_ZH = `# DiUrdfViewer 组件格式说明
 
 组件文件夹是一个自包含的机器人定义。
 

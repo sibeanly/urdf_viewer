@@ -3,7 +3,16 @@ import test from 'node:test';
 
 import { translations } from '@/shared/i18n';
 
-const BRAND_SENSITIVE_KEYS = ['appName', 'documentTitle', 'aboutCopyright'] as const;
+const BRAND_SENSITIVE_KEYS = [
+  'appName',
+  'documentTitle',
+  'aboutCopyright',
+  'sourceCodeLoadErrorLogPrefix',
+  'appErrorBoundaryLogPrefix',
+  'botWorldImportTitleBlink',
+  'pluginLaunchedTitleBlink',
+  'importPrimitiveGeometryHint',
+] as const;
 
 for (const lang of ['en', 'zh'] as const) {
   test(`${lang} locale carries the DiUrdfViewer brand`, () => {

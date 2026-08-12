@@ -70,7 +70,7 @@ function summarizeRobot(robot: RobotData): string {
 function getAgentSystemPrompt(robot: RobotData, lang: Language): string {
   const langInstruction = lang === 'zh' ? '请用中文回复。' : 'Respond in English.';
   return [
-    'You are a URDF editing agent inside URDF Studio. You MUST call tools to make ANY change to the robot. If you do not call a tool, NO change will be applied — the robot stays exactly as-is.',
+    'You are a URDF editing agent inside DiUrdfViewer. You MUST call tools to make ANY change to the robot. If you do not call a tool, NO change will be applied — the robot stays exactly as-is.',
     '',
     'HOW TO EXPLORE THE ROBOT:',
     '- Use read_path to inspect any field: read_path path="links.base_link.visual" returns the entire visual object as JSON.',

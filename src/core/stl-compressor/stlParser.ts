@@ -193,7 +193,7 @@ export function serializeToBinarySTL(mesh: STLMeshData): ArrayBuffer {
   const dataView = new DataView(buffer);
 
   // Header (80 bytes) – write a short ASCII description
-  const headerText = new TextEncoder().encode('Binary STL - URDF Studio STL Compressor');
+  const headerText = new TextEncoder().encode('Binary STL - DiUrdfViewer STL Compressor');
   for (let i = 0; i < 80; i++) {
     dataView.setUint8(i, headerText[i] ?? 0);
   }

@@ -85,7 +85,7 @@ test('generated prompt module stays in sync with the single markdown source of t
 
 test('generation prompt template lives in a standalone config module', () => {
   assert.equal(typeof GENERATION_SYSTEM_PROMPT_TEMPLATE, 'string');
-  assert.match(GENERATION_SYSTEM_PROMPT_TEMPLATE, /You are an expert Robotics Engineer and URDF Studio Expert/);
+  assert.match(GENERATION_SYSTEM_PROMPT_TEMPLATE, /You are an expert Robotics Engineer and DiUrdfViewer Expert/);
   assert.match(GENERATION_SYSTEM_PROMPT_TEMPLATE, new RegExp(GENERATION_PROMPT_PLACEHOLDERS.robot));
   assert.match(GENERATION_SYSTEM_PROMPT_TEMPLATE, new RegExp(GENERATION_PROMPT_PLACEHOLDERS.motorLibrary));
 });
@@ -167,8 +167,8 @@ test('getInspectionSystemPrompt injects chinese profile criteria without changin
 test('conversation prompt templates live in a standalone config module', () => {
   assert.equal(typeof CONVERSATION_SYSTEM_PROMPT_TEMPLATES.en, 'string');
   assert.equal(typeof CONVERSATION_SYSTEM_PROMPT_TEMPLATES.zh, 'string');
-  assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.en, /URDF Studio conversation assistant/);
-  assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.zh, /URDF Studio 的对话助手/);
+  assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.en, /DiUrdfViewer conversation assistant/);
+  assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.zh, /DiUrdfViewer 的对话助手/);
   assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.en, /Use lightweight Markdown/);
   assert.match(CONVERSATION_SYSTEM_PROMPT_TEMPLATES.zh, /轻量 Markdown/);
   assert.match(
