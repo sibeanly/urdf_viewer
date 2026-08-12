@@ -789,7 +789,7 @@ export const zh: TranslationKeys = {
   importPackageAssetBundleHint:
     '这个机器人引用了 package 资源（{packages}）。请导入完整文件夹或压缩包，才能正确加载 mesh 和贴图，避免显示为占位方块。',
   importPrimitiveGeometryHint:
-    '这个 URDF 没有引用同目录的 mesh 文件（{assets}）。URDF Studio 现在显示的是源文件里定义的基础体几何，而不是这些未被引用的 mesh。',
+    '这个 URDF 没有引用同目录的 mesh 文件（{assets}）。DiUrdfViewer 现在显示的是源文件里定义的基础体几何，而不是这些未被引用的 mesh。',
   importUspSuccess: '导入 USP 成功',
   addedFilesToAssetLibrary: '已添加 {count} 个文件到素材库',
   libraryImportSuccessful: '库导入成功！',
