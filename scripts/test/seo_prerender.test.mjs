@@ -6,41 +6,34 @@ import { fileURLToPath } from 'node:url';
 
 import { JSDOM } from 'jsdom';
 
-import {
-  ENKEEBOT_RELATED_PRODUCTS,
-  renderContent,
-  renderHead,
-} from '../generate/seo_prerender.mjs';
+import { renderContent, renderHead } from '../generate/seo_prerender.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const EXPECTED_HREFS = ENKEEBOT_RELATED_PRODUCTS.map((product) => product.url);
 
-test('SEO prerender keeps EnkeeBot product links crawlable but outside the visible app UI', () => {
+test('SEO prerender keeps brand-only boot content and drops EnkeeBot product links', () => {
   for (const lang of ['en', 'zh']) {
     const contentDocument = new JSDOM(renderContent(lang)).window.document;
     const seoContainer = contentDocument.querySelector('.boot-seo');
-    const anchors = [...contentDocument.querySelectorAll('.boot-seo nav a')];
+    const bootLogo = contentDocument.querySelector('.boot-seo .boot-logo');
+    const bootTitle = contentDocument.querySelector('.boot-seo .boot-title');
 
     assert.equal(seoContainer?.getAttribute('aria-hidden'), 'true');
-    assert.deepEqual(
-      anchors.map((anchor) => anchor.getAttribute('href')),
-      EXPECTED_HREFS,
-    );
-    assert.ok(anchors.every((anchor) => anchor.getAttribute('rel') === 'related'));
-    assert.ok(anchors.every((anchor) => anchor.getAttribute('tabindex') === '-1'));
+    assert.ok(bootLogo?.getAttribute('src').includes('/logos/diurdfviewer-icon.svg'));
+    assert.ok(bootTitle?.textContent.includes('DiUrdfViewer'));
+    // Related-product links were removed as part of the rebrand.
+    assert.equal(contentDocument.querySelector('.boot-seo nav'), null);
 
     const headDocument = new JSDOM(`<head>${renderHead(lang)}</head>`).window.document;
     const jsonLd = JSON.parse(
       headDocument.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}',
     );
-    assert.deepEqual(
-      jsonLd.mentions.map((product) => product.url),
-      EXPECTED_HREFS,
-    );
+    assert.equal(jsonLd.name, 'DiUrdfViewer');
+    assert.ok(!('mentions' in jsonLd));
   }
 
   const sourceTemplate = readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
-  for (const href of EXPECTED_HREFS) {
-    assert.ok(sourceTemplate.includes(`href="${href}"`));
-  }
+  assert.ok(sourceTemplate.includes('DiUrdfViewer'));
+  assert.ok(!sourceTemplate.includes('botworld.enkeebot.com'));
+  assert.ok(!sourceTemplate.includes('motion.enkeebot.com'));
+  assert.ok(!sourceTemplate.includes('botlab.enkeebot.com'));
 });

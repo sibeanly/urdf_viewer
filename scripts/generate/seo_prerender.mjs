@@ -1,7 +1,7 @@
 /**
  * SEO pre-render (post-build step).
  *
- * URDF Studio is a client-rendered WebGL/WASM editor, so true SSR is not viable.
+ * DiUrdfViewer is a client-rendered WebGL/WASM editor, so true SSR is not viable.
  * Instead this runs after `vite build` and turns the built `dist/index.html` into
  * crawlable, per-language static pages without a headless browser:
  *   - rewrites the per-language head region (title/description/canonical/og/twitter/JSON-LD)
@@ -24,40 +24,10 @@ const SITE = 'https://urdf.enkeebot.com';
 const LOGO = `${SITE}/logos/logo.png`;
 const GITHUB = 'https://github.com/enkeebot/URDF-Studio';
 
-export const ENKEEBOT_RELATED_PRODUCTS = [
-  {
-    name: 'BotWorld',
-    url: 'https://botworld.enkeebot.com/',
-    image: `${SITE}/logos/botworld-logo.webp`,
-    description: {
-      en: 'Discover and download robot models.',
-      zh: '发现并下载机器人模型。',
-    },
-  },
-  {
-    name: 'Motion Studio',
-    url: 'https://motion.enkeebot.com/',
-    image: `${SITE}/logos/motion-studio-logo.webp`,
-    description: {
-      en: 'Retarget and edit robot motion.',
-      zh: '重定向并编辑机器人动作。',
-    },
-  },
-  {
-    name: 'BotLab',
-    url: 'https://botlab.enkeebot.com/',
-    image: `${SITE}/logos/botlab-logo.webp`,
-    description: {
-      en: 'Simulate and validate robots in the browser.',
-      zh: '在浏览器中仿真并验证机器人。',
-    },
-  },
-];
-
 const seoContent = {
   en: {
     ogLocale: 'en_US',
-    title: 'URDF Studio - Professional Robot Design & Visualization Tool',
+    title: 'DiUrdfViewer - Professional Robot Design & Visualization Tool',
     description:
       'Free in-browser editor and viewer for robot models: URDF, MJCF, USD, SDF and Xacro. ' +
       'Edit kinematics, optimize collisions, assemble modules and convert formats.',
@@ -72,18 +42,17 @@ const seoContent = {
       'PDF and CSV reports',
     ],
     hero: {
-      tagline: 'Professional online editor & visualizer for robot models',
+      tagline: 'Robot Design & Visualization Workbench',
       sub:
         'Import, edit, visualize and convert URDF, MJCF, USD, SDF and Xacro robots — ' +
         'collision optimization, modular assembly and AI review, all in your browser.',
       formatsLabel: 'Supported formats',
-      relatedProductsLabel: 'Related EnkeeBot products',
-      noscript: 'URDF Studio needs JavaScript enabled to run the interactive editor.',
+      noscript: 'DiUrdfViewer needs JavaScript enabled to run the interactive editor.',
     },
   },
   zh: {
     ogLocale: 'zh_CN',
-    title: 'URDF Studio - 专业机器人设计与可视化工具',
+    title: 'DiUrdfViewer - 专业机器人设计与可视化工具',
     description:
       '免费的浏览器端机器人模型编辑与可视化工作站，支持 URDF、MJCF、USD、SDF、Xacro 的导入、编辑与转换，' +
       '提供运动学编辑、碰撞优化、模块组装与 AI 审阅。',
@@ -98,13 +67,12 @@ const seoContent = {
       'PDF 与 CSV 报告',
     ],
     hero: {
-      tagline: '专业的在线机器人模型编辑与可视化工具',
+      tagline: '机器人设计与可视化工作台',
       sub:
         '在浏览器中导入、编辑、可视化与转换 URDF、MJCF、USD、SDF、Xacro 机器人模型，' +
         '支持碰撞优化、模块组装与 AI 审阅。',
       formatsLabel: '支持的格式',
-      relatedProductsLabel: 'EnkeeBot 相关产品',
-      noscript: '运行 URDF Studio 交互式编辑器需要启用 JavaScript。',
+      noscript: '运行 DiUrdfViewer 交互式编辑器需要启用 JavaScript。',
     },
   },
 };
@@ -126,22 +94,19 @@ export function renderHead(lang) {
     `    en: ${JSON.stringify(seoContent.en.title)},`,
     `    zh: ${JSON.stringify(seoContent.zh.title)}`,
     `  };`,
-    `  var lang = 'en';`,
+    `  var lang = 'zh';`,
     `  try {`,
-    `    if (/^\\/zh(?:\\/|$)/.test(window.location.pathname)) {`,
-    `      lang = 'zh';`,
+    `    if (/^\\/en(?:\\/|$)/.test(window.location.pathname)) {`,
+    `      lang = 'en';`,
     `    } else {`,
     `      var saved = window.localStorage && window.localStorage.getItem('language');`,
     `      if (saved === 'en' || saved === 'zh') {`,
     `        lang = saved;`,
-    `      } else {`,
-    `        var browserLang = window.navigator.language || window.navigator.userLanguage || '';`,
-    `        lang = browserLang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';`,
     `      }`,
     `    }`,
-    `    document.title = titles[lang] || titles.en;`,
+    `    document.title = titles[lang] || titles.zh;`,
     `  } catch (_error) {`,
-    `    document.title = titles.en;`,
+    `    document.title = titles.zh;`,
     `  }`,
     `})();`,
     `    </script>`,
@@ -149,7 +114,7 @@ export function renderHead(lang) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'URDF Studio',
+    name: 'DiUrdfViewer',
     url: c.url,
     applicationCategory: 'DesignApplication',
     operatingSystem: 'Web browser',
@@ -159,13 +124,6 @@ export function renderHead(lang) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: c.featureList,
     author: { '@type': 'Organization', name: 'enkeebot', url: GITHUB },
-    mentions: ENKEEBOT_RELATED_PRODUCTS.map((product) => ({
-      '@type': 'SoftwareApplication',
-      name: product.name,
-      url: product.url,
-      image: product.image,
-      description: product.description[lang],
-    })),
   };
 
   return [
@@ -187,15 +145,11 @@ export function renderHead(lang) {
 
 export function renderContent(lang) {
   const c = seoContent[lang];
-  const relatedProductLinks = ENKEEBOT_RELATED_PRODUCTS.map(
-    (product) =>
-      `          <a href="${escAttr(product.url)}" rel="related" tabindex="-1">${escHtml(product.name)} — ${escHtml(product.description[lang])}</a>`,
-  );
 
   return [
     `      <div class="boot-seo" aria-hidden="true">`,
-    `        <img class="boot-logo" src="/logos/logo.png" alt="URDF Studio logo" width="72" height="72">`,
-    `        <h1 class="boot-title">URDF Studio</h1>`,
+    `        <img class="boot-logo" src="/logos/diurdfviewer-icon.svg" alt="DiUrdfViewer logo" width="72" height="72">`,
+    `        <h1 class="boot-title">DiUrdfViewer</h1>`,
     `        <p class="boot-tagline">${escHtml(c.hero.tagline)}</p>`,
     `        <p class="boot-sub">${escHtml(c.hero.sub)}</p>`,
     `        <ul class="boot-formats" aria-label="${escAttr(c.hero.formatsLabel)}">`,
@@ -205,9 +159,6 @@ export function renderContent(lang) {
     `          <li>SDF</li>`,
     `          <li>Xacro</li>`,
     `        </ul>`,
-    `        <nav aria-label="${escAttr(c.hero.relatedProductsLabel)}">`,
-    ...relatedProductLinks,
-    `        </nav>`,
     `      </div>`,
     `      <noscript class="boot-noscript">`,
     `        ${escHtml(c.hero.noscript)}`,
