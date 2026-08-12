@@ -5,6 +5,7 @@
 import React from 'react';
 import { useUIStore } from '@/store';
 import { useShallow } from 'zustand/react/shallow';
+import { BRAND } from '@/shared/branding';
 import { translations } from '@/shared/i18n';
 import { attachContextMenuBlocker } from '@/shared/utils';
 import { useActiveHistory } from '../hooks/useActiveHistory';
@@ -148,11 +149,14 @@ export function Header({
       <div className="flex items-center gap-1 min-w-0">
         <div className="mr-1 hidden shrink-0 items-center gap-2 border-r border-border-black pr-2.5 min-[400px]:flex">
           <img
-            src="/logos/logo.png"
-            alt="Logo"
+            src={BRAND.logo.icon}
+            alt={BRAND.name}
             draggable={false}
             className="h-7 w-7 shrink-0 object-contain"
           />
+          <span className="select-none text-[13px] font-semibold tracking-[-0.01em] text-text-primary">
+            {BRAND.name}
+          </span>
         </div>
 
         {surfaceModeSelector ? (
