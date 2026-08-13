@@ -22,7 +22,7 @@ import OpenAI from 'openai';
 import type { Language } from '@/shared/i18n';
 import type { RobotData } from '@/types';
 import { buildRobotCapabilities } from '../capabilities/robotCapabilities';
-import { resolveAiRuntimeEnv } from './aiRuntimeEnv';
+import { resolveAiRuntimeEnv, resolveApiBaseUrl } from './aiRuntimeEnv';
 import {
   AgentToolsUnsupportedError,
   runAgentEngine,
@@ -45,7 +45,7 @@ const createOpenAIClient = (): OpenAI => {
   const runtime = resolveAiRuntimeEnv();
   return new OpenAI({
     apiKey: runtime.apiKey,
-    baseURL: runtime.baseUrl,
+    baseURL: resolveApiBaseUrl(runtime.baseUrl),
     dangerouslyAllowBrowser: true,
   });
 };

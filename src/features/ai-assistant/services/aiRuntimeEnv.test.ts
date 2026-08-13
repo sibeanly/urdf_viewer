@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveAiRuntimeEnv } from './aiRuntimeEnv';
+import { resolveAiRuntimeEnv, resolveApiBaseUrl } from './aiRuntimeEnv';
 
 test('resolveAiRuntimeEnv reads Vite-prefixed browser env first', () => {
   const runtimeEnv = resolveAiRuntimeEnv(
@@ -50,4 +50,19 @@ test('resolveAiRuntimeEnv falls back to legacy process env names', () => {
   assert.equal(runtimeEnv.apiKey, 'process-openai-key');
   assert.equal(runtimeEnv.baseUrl, 'https://api.openai.com/v1');
   assert.equal(runtimeEnv.model, 'bce/deepseek-v3.2');
+});
+
+test('resolveApiBaseUrl resolves a relative path against the page origin', () => {
+  assert.equal(
+    resolveApiBaseUrl('/ai-proxy', 'http://127.0.0.1:8080'),
+    'http://127.0.0.1:8080/ai-proxy',
+  );
+});
+
+test('resolveApiBaseUrl passes absolute URLs through unchanged', () => {
+  assert.equal(resolveApiBaseUrl('https://api.deepseek.com'), 'https://api.deepseek.com');
+});
+
+test('resolveApiBaseUrl leaves a relative path untouched when no origin is available', () => {
+  assert.equal(resolveApiBaseUrl('/ai-proxy', ''), '/ai-proxy');
 });

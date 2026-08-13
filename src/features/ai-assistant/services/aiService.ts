@@ -27,7 +27,7 @@ import {
   isAiBackendEnabled,
   requestAiBackendContent,
 } from './aiBackendTransport'
-import { resolveAiRuntimeEnv } from './aiRuntimeEnv'
+import { resolveAiRuntimeEnv, resolveApiBaseUrl } from './aiRuntimeEnv'
 
 export type RobotInspectionStage =
   | 'preparing-context'
@@ -88,7 +88,7 @@ const createOpenAIClient = (): OpenAI => {
 
   return new OpenAI({
     apiKey: resolveAiRuntimeEnv().apiKey,
-    baseURL: resolveAiRuntimeEnv().baseUrl,
+    baseURL: resolveApiBaseUrl(resolveAiRuntimeEnv().baseUrl),
     dangerouslyAllowBrowser: true,
   })
 }
