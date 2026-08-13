@@ -69,3 +69,7 @@ canvas-jpg-chunks.json
 /.trellis
 /.worktrees/
 /.agents
+
+# OpenUSD 源码已从仓库移除（运行时用预编译 WASM public/usd/bindings/）
+# 若重新引入源码供 rebuild-usd-wasm.sh 使用，请勿提交
+third_party/
