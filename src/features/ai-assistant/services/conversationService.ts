@@ -6,7 +6,7 @@ import {
   isAiBackendEnabled,
   streamAiBackendChat,
 } from './aiBackendTransport';
-import { resolveAiRuntimeEnv } from './aiRuntimeEnv';
+import { resolveAiRuntimeEnv, resolveApiBaseUrl } from './aiRuntimeEnv';
 
 export interface ConversationHistoryTurn {
   role: 'user' | 'assistant';
@@ -62,7 +62,7 @@ const getApiKey = (): string => {
 };
 
 const getBaseUrl = (): string => {
-  return resolveAiRuntimeEnv().baseUrl;
+  return resolveApiBaseUrl(resolveAiRuntimeEnv().baseUrl);
 };
 
 const createOpenAIClient = (apiKey: string): OpenAI => {

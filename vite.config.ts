@@ -356,6 +356,18 @@ export default defineConfig(({ mode }) => {
       strictPort: false,
       host: resolveDevServerHost(env),
       ...(devServerAllowedHosts ? { allowedHosts: devServerAllowedHosts } : {}),
+      // OpenAI SDK 会自动附加 x-stainless-* 请求头，多数 provider 的 CORS 白名单
+      // （DeepSeek 只放行 authorization,content-type）不包含这些头，浏览器直连会被
+      // 预检拦截。本地开发经同源代理转发（服务端请求无 CORS）规避。生产部署需托管
+      // 后端（VITE_AI_BACKEND_URL）或放行 x-stainless-* 的网关；更换 provider 时
+      // 同步修改此处 target 与 .env.local 的 VITE_OPENAI_BASE_URL。
+      proxy: {
+        '/ai-proxy': {
+          target: 'https://api.deepseek.com',
+          changeOrigin: true,
+          rewrite: (requestPath) => requestPath.replace(/^\/ai-proxy/, ''),
+        },
+      },
       // Optimized dependency URLs can retain the same Vite browser hash across
       // a no-reload optimizer update. Revalidate their ETags on page reload so
       // an old wrapper cannot keep importing chunks from a replaced cache graph.

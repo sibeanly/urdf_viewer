@@ -69,3 +69,20 @@ export function resolveAiRuntimeEnv(
     ),
   };
 }
+
+/**
+ * Resolve a base URL for the OpenAI SDK. The SDK builds request URLs via
+ * `new URL(baseURL + path)`, which rejects relative base URLs. In production
+ * the AI proxy lives on the same origin (e.g. `/ai-proxy`), whose absolute
+ * origin is only known at runtime — so a relative base URL is resolved
+ * against the page origin here. Absolute URLs pass through unchanged.
+ */
+export function resolveApiBaseUrl(
+  baseUrl: string,
+  origin: string = typeof window !== 'undefined' ? window.location.origin : '',
+): string {
+  if (baseUrl.startsWith('/') && origin) {
+    return `${origin}${baseUrl}`;
+  }
+  return baseUrl;
+}
